@@ -25,9 +25,11 @@
 			ICsvFileBuilder/Reader signature types). Concrete impls (and their richer dep tree —
 			FluentValidation, Microsoft.Extensions.Caching.Memory, etc.) live in Cirreum.Domain.
 		-->
-		<PackageReference Include="Cirreum.Kernel" Version="2.3.1" />
+		<PackageReference Include="Cirreum.Kernel" Version="2.3.2" />
 		<PackageReference Include="Cirreum.Result" Version="2.0.1" />
-		<PackageReference Include="CsvHelper" Version="33.1.0" />
+		<!-- Pinned: CsvHelper 34 is a rewrite that removes CsvConfiguration and ClassMap<T>, both of which
+		     ICsvFileBuilder / ICsvFileReader expose. Adopting it is a major; see docs/BACKLOG.md. -->
+		<PackageReference Include="CsvHelper" Version="33.1.0" AutoUpdate="false" />
 	</ItemGroup>
 
 	<!-- InternalsVisibleTo: Local Development Only -->
