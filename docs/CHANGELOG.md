@@ -12,6 +12,12 @@ guides linked at the bottom of each entry.
 
 ## [Unreleased]
 
+### Added
+
+- `InvocationContextAccessor`, the default `IInvocationContextAccessor`: an `AsyncLocal` holder of
+  the current invocation. It ships beside its interface so that each host's services package
+  registers this one in place of a copy of its own.
+
 ## [6.2.2] - 2026-12-14
 
 ### Updated
