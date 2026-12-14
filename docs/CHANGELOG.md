@@ -12,6 +12,8 @@ guides linked at the bottom of each entry.
 
 ## [Unreleased]
 
+## [6.3.0] - 2026-12-14
+
 ### Added
 
 - `InvocationContextAccessor`, the default `IInvocationContextAccessor`: an `AsyncLocal` holder of
