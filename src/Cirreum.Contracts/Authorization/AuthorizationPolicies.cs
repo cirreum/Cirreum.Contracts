@@ -64,7 +64,7 @@
 ///         <description>
 ///             Restricts access exclusively to non-interactive clients with the 
 ///             <see cref="ApplicationRoles.AppSystemRole"/> (app:system) role.
-///             Used for daemon/serverless processes that operate without user context.
+///             Used for daemons and other unattended processes that operate without user context.
 ///         </description>
 ///     </item>
 /// </list>
@@ -131,7 +131,7 @@ public static class AuthorizationPolicies {
 	/// </para>
 	/// <para>
 	/// This policy should only be used for endpoints specifically designed for
-	/// daemon/serverless function access, where no user context is expected or required.
+	/// daemon and other unattended access, where no user context is expected or required.
 	/// </para>
 	/// </remarks>
 	public const string System = "Auth.System";
