@@ -36,7 +36,7 @@ Shape of the work:
 - **These interfaces.** `CsvConfiguration` → `CsvReaderOptions` / `CsvWriterOptions`. The `TClassMap`
   overloads have no equivalent — a map is a `[CsvRecordMap(typeof(T))]` partial class discovered by
   attribute, not a type argument.
-- **Three implementations.** `Cirreum.Services.Server`, `Cirreum.Services.Serverless`, and
+- **Three implementations.** `Cirreum.Services.Server`, `Cirreum.Services.Console`, and
   `Cirreum.Services.Wasm` each ship a `CsvFileBuilder` and `CsvFileReader`.
 - **Every consuming application's CSV models.** Reading a type that is neither `[CsvRecord] partial` nor
   covered by a `[CsvRecordMap]` stand-in throws `InvalidOperationException` at run time; there is no
