@@ -31,11 +31,19 @@ public sealed record Permission : IComparable<Permission> {
 	/// <summary>
 	/// Creates a new permission with the specified feature and operation.
 	/// </summary>
-	/// <param name="feature">The domain feature area (e.g., "issues", "documents", "data").</param>
+	/// <param name="feature">The domain feature area (e.g., "issues", "documents", "data"). Cannot contain a colon.</param>
 	/// <param name="operation">The operation verb (e.g., "read", "write", "delete").</param>
+	/// <exception cref="ArgumentException">
+	/// Thrown when either value is blank, or when <paramref name="feature"/> contains a colon.
+	/// </exception>
 	public Permission(string feature, string operation) {
 		ArgumentException.ThrowIfNullOrWhiteSpace(feature);
 		ArgumentException.ThrowIfNullOrWhiteSpace(operation);
+		if (feature.Contains(':')) {
+			throw new ArgumentException(
+				$"A permission feature cannot contain ':', which separates it from the operation. Got: '{feature}'",
+				nameof(feature));
+		}
 		this.Feature = feature.ToLowerInvariant();
 		this.Operation = operation.ToLowerInvariant();
 	}

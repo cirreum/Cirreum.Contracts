@@ -9,6 +9,20 @@ public class OperationContextTests {
 		OperationContext<string>.Create(Substitute.For<IUserState>(), "payload", "GetLoan", "a", "x", 0);
 
 	[Fact]
+	public void Create_records_the_enclosing_operation() {
+		var context = OperationContext<string>.Create(
+			Substitute.For<IUserState>(), "payload", "GetLoan", "b", "x", 0, parentOperationId: "a");
+
+		context.OperationId.Should().Be("b");
+		context.ParentOperationId.Should().Be("a");
+		context.CorrelationId.Should().Be("x");
+	}
+
+	[Fact]
+	public void An_outermost_operation_has_no_parent() =>
+		Context().ParentOperationId.Should().BeNull();
+
+	[Fact]
 	public void Extra_cache_tags_are_empty_by_default() =>
 		Context().ExtraCacheTags.Should().BeEmpty();
 

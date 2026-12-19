@@ -7,7 +7,7 @@ using Cirreum.Conductor;
 /// Grant-aware cacheable point-lookup. Composes <see cref="IOwnerLookupOperation{TResultValue}"/>
 /// with <see cref="ICacheableOperation{TResultValue}"/> caching contract. The framework automatically
 /// composes the final cache key as <c>{owner}:{boundary}:{CacheKey}</c> and adds a
-/// <c>owner:{OwnerId}</c> tag via <see cref="Caching.CacheKeyContext"/>, which isolates
+/// <c>owner:{OwnerId}</c> tag, which isolates
 /// tenants from each other and cross-tenant operators from tenant-scoped callers.
 /// </summary>
 /// <remarks>

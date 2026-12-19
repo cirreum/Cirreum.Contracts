@@ -22,7 +22,7 @@ upgrade, a coordinated multi-repo rollout).
 ### Adopt CsvHelper 34
 
 **SemVer:** Major
-**Trigger:** A planned Contracts major with room for a consumer migration, or CsvHelper 33 falling out of support / gaining an unpatched advisory.
+**Trigger:** Decide before 7.0.0 GA, after the spike below. If it misses 7.0.0 it waits for the next major, unless CsvHelper 33 falls out of support or gains an unpatched advisory.
 **Noted:** 2026-11-29
 
 `CsvHelper` is pinned at `33.1.0` with `AutoUpdate="false"`. Version 34 is a rewrite (source-generated

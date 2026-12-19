@@ -12,6 +12,26 @@ guides linked at the bottom of each entry.
 
 ## [Unreleased]
 
+### Breaking
+
+- Targets `net11.0` only. `net10.0` applications stay on 6.x. See [MIGRATION-v7.md](MIGRATION-v7.md).
+- Removed `CacheKeyContext`. Use `ICachePartitioned` to keep cached results apart and
+  `OperationContext<TOperation>.ExtraCacheTags` to add tags, both from 6.4.0.
+- `Permission` refuses a feature that contains a colon. Such a permission read back from its string or
+  JSON form as a different one.
+- `OperationContext<TOperation>` has a new last parameter, `ParentOperationId`. It is optional, so code
+  that builds a context is unaffected; compiled packages must be rebuilt.
+
+### Added
+
+- `OperationContext<TOperation>.ParentOperationId` — the operation that dispatched this one, or `null`
+  for an outermost operation.
+
+### Changed
+
+- `Cirreum.Kernel` and `Cirreum.Result` are on 3.0.0. `Result`, `Result<T>` and `Optional<T>` are
+  union types there, so a handler's result can be used in a `switch`.
+
 ## [6.4.0] - 2026-12-19
 
 ### Added

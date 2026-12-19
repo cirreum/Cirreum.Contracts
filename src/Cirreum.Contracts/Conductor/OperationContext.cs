@@ -19,13 +19,15 @@ using System;
 /// <param name="OperationId">A unique identifier for this operation (typically the <c>Activity.SpanId</c>).</param>
 /// <param name="CorrelationId">An identifier used to correlate this operation with related operations (typically the <c>Activity.TraceId</c>).</param>
 /// <param name="StartTimestamp">The high-precision timestamp for accurate duration calculation.</param>
+/// <param name="ParentOperationId">The <c>OperationId</c> of the operation that dispatched this one, or <see langword="null"/> for an outermost operation.</param>
 public sealed record OperationContext<TOperation>(
 	IUserState UserState,
 	TOperation Operation,
 	string OperationType,
 	string OperationId,
 	string CorrelationId,
-	long StartTimestamp)
+	long StartTimestamp,
+	string? ParentOperationId = null)
 	where TOperation : notnull {
 
 	/// <summary>
@@ -80,12 +82,14 @@ public sealed record OperationContext<TOperation>(
 		string operationType,
 		string operationId,
 		string correlationId,
-		long startTimestamp) =>
+		long startTimestamp,
+		string? parentOperationId = null) =>
 		new(
 			userState,
 			operation,
 			operationType,
 			operationId,
 			correlationId,
-			startTimestamp);
+			startTimestamp,
+			parentOperationId);
 }
