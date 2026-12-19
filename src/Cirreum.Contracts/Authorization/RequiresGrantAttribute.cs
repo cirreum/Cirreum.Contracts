@@ -31,7 +31,7 @@ namespace Cirreum.Authorization;
 /// <para>
 /// <b>Stacking is AND semantics.</b> When multiple attributes are present, grant
 /// resolution returns only owners where the caller holds <em>every</em> declared
-/// permission.
+/// permission. Declarations on base classes and on implemented interfaces count too.
 /// </para>
 /// <para>
 /// <b>Two declaration forms:</b>

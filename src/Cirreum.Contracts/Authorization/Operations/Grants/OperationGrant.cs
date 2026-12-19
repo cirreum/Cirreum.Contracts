@@ -1,5 +1,7 @@
 namespace Cirreum.Authorization.Operations.Grants;
 
+using System.Text.Json.Serialization;
+
 /// <summary>
 /// The computed set of owners a caller can touch for a specific operation, derived from
 /// their grant records and the operation's required permissions.
@@ -26,7 +28,8 @@ namespace Cirreum.Authorization.Operations.Grants;
 /// </remarks>
 /// <param name="OwnerIds">
 /// The set of owner IDs the caller can touch, or <see langword="null"/> when access is unrestricted.
-/// An empty non-null set means denied.
+/// An empty non-null set means denied. Always written to JSON and required when reading it, so a grant
+/// that lacks the set is refused instead of read as unrestricted.
 /// </param>
 /// <param name="Extensions">
 /// Optional app-specific auxiliary dimensions (e.g., SSV codes, tiers, regions) that handlers
@@ -34,6 +37,7 @@ namespace Cirreum.Authorization.Operations.Grants;
 /// values allowed for that dimension; opaque to Core.
 /// </param>
 public sealed record OperationGrant(
+	[property: JsonRequired, JsonIgnore(Condition = JsonIgnoreCondition.Never)]
 	IReadOnlyList<string>? OwnerIds,
 	IReadOnlyDictionary<string, IReadOnlyList<string>>? Extensions = null) {
 

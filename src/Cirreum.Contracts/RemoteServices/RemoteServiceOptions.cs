@@ -140,17 +140,17 @@ public class RemoteServiceOptions : IEquatable<RemoteServiceOptions> {
 		hash.Add(this.ServiceUri);
 		hash.Add(this.AuthorizationHeader);
 
-		// Use case-insensitive hash codes to match equality behavior
-		var serviceScopesHash = this.ServiceScopes.Aggregate(0, (acc, scope) =>
-			acc ^ (scope?.GetHashCode(StringComparison.OrdinalIgnoreCase) ?? 0));
-		var redactedHeadersHash = this.RedactedHeaders.Aggregate(0, (acc, header) =>
-			acc ^ (header?.GetHashCode(StringComparison.OrdinalIgnoreCase) ?? 0));
-
-		hash.Add(serviceScopesHash);
-		hash.Add(redactedHeadersHash);
+		hash.Add(GetSetHashCode(this.ServiceScopes));
+		hash.Add(GetSetHashCode(this.RedactedHeaders));
 
 		return hash.ToHashCode();
 	}
+
+	// Duplicates are removed first: an XOR over the raw list would cancel a repeated value out.
+	private static int GetSetHashCode(List<string> values) =>
+		values
+			.ToHashSet(StringComparer.OrdinalIgnoreCase)
+			.Aggregate(0, (hash, value) => hash ^ (value?.GetHashCode(StringComparison.OrdinalIgnoreCase) ?? 0));
 
 	/// <summary>
 	/// Determines whether two specified <see cref="RemoteServiceOptions"/> instances are equal.

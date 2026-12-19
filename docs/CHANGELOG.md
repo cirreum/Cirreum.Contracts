@@ -12,9 +12,31 @@ guides linked at the bottom of each entry.
 
 ## [Unreleased]
 
+## [6.3.1] - 2026-12-19
+
+### Security
+
+- `RequiredGrantCache` now reads `[RequiresGrant]` from the interfaces a type implements. The attribute
+  could be put on an interface but was ignored there: alone, the operation was always denied; beside
+  another declaration, the interface's permission was not required. A declaration on an interface must
+  now also match the domain feature of every type that implements it, as one on the type already had to.
+- `OperationGrant` requires its owner list when read from JSON. A payload without one read as an
+  unrestricted grant; it now throws `JsonException`. The list is always written, also as `null` for an
+  unrestricted grant.
+
 ### Fixed
 
+- A built-in `app:` role can be read from JSON. Writing one worked and reading it threw, so a stored
+  access list that named `app:admin` could not be loaded. `RoleJsonConverter` returns the existing
+  built-in role, refuses an unknown `app:` role with `JsonException`, and keeps the stored format.
+- `RemoteServiceOptions.GetHashCode` gives equal options equal hash codes when a scope or a redacted
+  header is listed more than once.
+- XML documentation states why the `app:` role namespace is closed and how an app adds its own roles.
 - XML documentation no longer refers to the retired serverless host.
+
+### Updated
+
+- Updated NuGet packages (`Cirreum.Kernel` 2.4.1).
 
 ## [6.3.0] - 2026-12-14
 

@@ -6,8 +6,8 @@ using System.Reflection;
 
 /// <summary>
 /// Per-type cache of <see cref="RequiresGrantAttribute"/> declarations. Reads all
-/// <c>[RequiresGrant]</c> attributes on an authorizable object type (including stacked and inherited
-/// declarations) exactly once, memoizes the result, and returns the same immutable list on
+/// <c>[RequiresGrant]</c> attributes on an authorizable object type (including stacked declarations and
+/// those on its base classes and interfaces) exactly once, memoizes the result, and returns the same immutable list on
 /// every subsequent lookup.
 /// </summary>
 /// <remarks>
@@ -55,7 +55,11 @@ public static class RequiredGrantCache {
 	public static PermissionSet GetFor(Type resourceType) {
 		ArgumentNullException.ThrowIfNull(resourceType);
 		return Cache.GetOrAdd(resourceType, static t => {
-			var attrs = t.GetCustomAttributes<RequiresGrantAttribute>(inherit: true).ToArray();
+			// Attribute inheritance follows base classes only, so interfaces are read separately.
+			RequiresGrantAttribute[] attrs = [
+				.. t.GetCustomAttributes<RequiresGrantAttribute>(inherit: true),
+				.. t.GetInterfaces().SelectMany(i => i.GetCustomAttributes<RequiresGrantAttribute>(inherit: false))
+			];
 			if (attrs.Length == 0) {
 				return PermissionSet.Empty;
 			}

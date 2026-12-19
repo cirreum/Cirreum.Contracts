@@ -2,6 +2,7 @@ namespace Cirreum.Contracts.Tests.Authorization;
 
 using Cirreum.Authorization.Operations.Grants;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 /// <summary>
 /// Round-trip proofs for <see cref="OperationGrant"/>. A grant is cached by value, so a serializing
@@ -47,5 +48,24 @@ public class OperationGrantSerializationTests {
 	public void Denied_and_Unrestricted_survive_the_round_trip() {
 		RoundTrip(OperationGrant.Denied).IsDenied.Should().BeTrue();
 		RoundTrip(OperationGrant.Unrestricted).IsUnrestricted.Should().BeTrue();
+	}
+
+	[Theory]
+	[InlineData("""{}""")]
+	[InlineData("""{"ownerIds":["company-1"]}""")]
+	public void Grant_without_an_owner_list_is_refused_rather_than_unrestricted(string json) {
+		var read = () => JsonSerializer.Deserialize<OperationGrant>(json);
+
+		read.Should().Throw<JsonException>();
+	}
+
+	[Fact]
+	public void Unrestricted_survives_options_that_skip_nulls() {
+		var options = new JsonSerializerOptions { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull };
+
+		var restored = JsonSerializer.Deserialize<OperationGrant>(
+			JsonSerializer.Serialize(OperationGrant.Unrestricted, options), options)!;
+
+		restored.IsUnrestricted.Should().BeTrue();
 	}
 }

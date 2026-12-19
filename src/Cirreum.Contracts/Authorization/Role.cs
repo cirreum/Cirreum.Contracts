@@ -1,6 +1,7 @@
 ﻿namespace Cirreum.Authorization;
 
 using System;
+using System.Text.Json.Serialization;
 
 /// <summary>
 /// Represents a role in the system with a defined namespace and name.
@@ -12,7 +13,14 @@ using System;
 /// lower-invariant regardless of their original casing during construction.
 /// E.g., mynamespace:name
 /// </para>
+/// <para>
+/// The <see cref="AppNamespace"/> namespace is closed: it holds only the roles in
+/// <see cref="ApplicationRoles"/>, because the standard policies and the built-in hierarchy are defined
+/// against them. Declare an application's own roles in another namespace and relate them to the built-in
+/// ones through <see cref="IRoleDefinitionProvider.RoleHierarchy"/>.
+/// </para>
 /// </remarks>
+[JsonConverter(typeof(RoleJsonConverter))]
 public record Role : IComparable<Role> {
 
 	/// <summary>
