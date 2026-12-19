@@ -12,6 +12,25 @@ guides linked at the bottom of each entry.
 
 ## [Unreleased]
 
+## [6.4.0] - 2026-12-19
+
+### Added
+
+- `ICachePartitioned` — an operation states which partition its cached result belongs to, such as a
+  tenant. `IGrantableLookupBase` implements it as `owner:{OwnerId}`, so every owner lookup has one with no
+  change to the application. With no owner named there is no partition, and the result must not be cached.
+- `OperationContext<TOperation>.ExtraCacheTags` — tags an intercept adds to one operation's cached result.
+
+### Changed
+
+- `AuthorizationHeaderSettings` compares by value, and `None` returns a new instance each time.
+
+### Security
+
+- `AuthorizationHeaderSettings.None` was one instance shared by the whole application. Setting a value on
+  it, or binding configuration over options that held it, gave that credential to every remote service
+  declared as public.
+
 ## [6.3.1] - 2026-12-19
 
 ### Security

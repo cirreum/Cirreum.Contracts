@@ -11,6 +11,11 @@ namespace Cirreum.Caching;
 /// This keeps non-grant queries unaffected while allowing the authorization layer to
 /// inject owner/boundary isolation without coupling Conductor to Authorization.
 /// </para>
+/// <para>
+/// One instance serves the whole request, so operations that run side by side overwrite each other's
+/// values. To keep results apart, implement <see cref="ICachePartitioned"/>; to add a tag, use
+/// <see cref="Conductor.OperationContext{TOperation}.ExtraCacheTags"/>.
+/// </para>
 /// </remarks>
 public sealed class CacheKeyContext {
 

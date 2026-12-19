@@ -58,6 +58,13 @@ public sealed record OperationContext<TOperation>(
 	// Timing
 	public TimeSpan ElapsedDuration => Timing.GetElapsedTime(this.StartTimestamp);
 
+	/// <summary>
+	/// Tags added to this operation's cached result, beside the operation's own
+	/// <see cref="ICacheableOperation{TResultValue}.CacheTags"/>. An intercept adds one by passing a copy on:
+	/// <c>next(context with { ExtraCacheTags = [.. context.ExtraCacheTags, "region:west"] }, cancellationToken)</c>.
+	/// </summary>
+	public IReadOnlyList<string> ExtraCacheTags { get; init; } = [];
+
 	// Helper methods
 	public bool HasActiveTenant() => !string.IsNullOrWhiteSpace(this.TenantId);
 	public bool IsInDepartment(string department) =>
