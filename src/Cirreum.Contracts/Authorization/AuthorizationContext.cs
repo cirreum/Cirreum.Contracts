@@ -69,7 +69,10 @@ public record AuthorizationContext(
 	/// <c>ClaimsHelper.ResolveTid</c>). Returns <see langword="null"/> when the IdP
 	/// does not emit a tenant claim or the organization is empty.
 	/// </remarks>
-	public string? TenantId => this.UserState.Profile.Organization.OrganizationId;
+	public string? TenantId =>
+		this.UserState.Profile.Organization is { IsEmpty: false } organization
+			? organization.OrganizationId
+			: null;
 
 	/// <summary>
 	/// Gets the authentication scope (Global, Tenant, or None) for the current caller.
@@ -84,7 +87,7 @@ public record AuthorizationContext(
 	/// <summary>
 	/// Gets the user profile associated with the current user state.
 	/// </summary>
-	public UserProfile Profile => this.UserState.Profile;
+	public IReadOnlyUserProfile Profile => this.UserState.Profile;
 
 	/// <summary>
 	/// Gets a value indicating whether the user has an enriched profile.

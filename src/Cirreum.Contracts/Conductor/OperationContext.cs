@@ -51,10 +51,13 @@ public sealed record OperationContext<TOperation>(
 	/// no organization is associated with the user profile. Sourced from the OIDC
 	/// <c>tid</c> claim (or provider-equivalent) via <c>UserState.Profile.Organization.OrganizationId</c>.
 	/// </summary>
-	public string? TenantId => this.UserState.Profile.Organization.OrganizationId;
+	public string? TenantId =>
+		this.UserState.Profile.Organization is { IsEmpty: false } organization
+			? organization.OrganizationId
+			: null;
 	public AuthenticationBoundary AuthenticationBoundary => this.UserState.AuthenticationBoundary;
 	public bool IsAuthenticated => this.UserState.IsAuthenticated;
-	public UserProfile Profile => this.UserState.Profile;
+	public IReadOnlyUserProfile Profile => this.UserState.Profile;
 	public bool HasEnrichedProfile => this.UserState.Profile.IsEnriched;
 
 	// Timing

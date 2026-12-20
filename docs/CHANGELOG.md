@@ -21,6 +21,9 @@ guides linked at the bottom of each entry.
   JSON form as a different one.
 - `OperationContext<TOperation>` has a new last parameter, `ParentOperationId`. It is optional, so code
   that builds a context is unaffected; compiled packages must be rebuilt.
+- `OperationContext<TOperation>.Profile` and `AuthorizationContext.Profile` are `IReadOnlyUserProfile`, as
+  `IUserState.Profile` is in `Cirreum.Kernel` 3.0.0. A handler or an authorizer can read its caller's
+  profile but not change it.
 
 ### Added
 
@@ -31,6 +34,11 @@ guides linked at the bottom of each entry.
 
 - `Cirreum.Kernel` and `Cirreum.Result` are on 3.0.0. `Result`, `Result<T>` and `Optional<T>` are
   union types there, so a handler's result can be used in a `switch`.
+
+### Fixed
+
+- `TenantId` on `OperationContext<TOperation>` and `AuthorizationContext` is `null` for a caller with no
+  organization, as documented. It was the text `None`, so `HasActiveTenant()` was `true` for every caller.
 
 ## [6.4.0] - 2026-12-19
 
