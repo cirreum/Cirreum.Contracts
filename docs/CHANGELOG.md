@@ -12,6 +12,8 @@ guides linked at the bottom of each entry.
 
 ## [Unreleased]
 
+## [6.4.1] - 2026-12-19
+
 ### Security
 
 - `TenantId` on `OperationContext<TOperation>` and `AuthorizationContext` is `null` for a caller with no
