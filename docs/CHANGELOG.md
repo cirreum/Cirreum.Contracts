@@ -12,6 +12,17 @@ guides linked at the bottom of each entry.
 
 ## [Unreleased]
 
+### Security
+
+- `TenantId` on `OperationContext<TOperation>` and `AuthorizationContext` is `null` for a caller with no
+  organization, as documented. It was the text `None`, so `HasActiveTenant()` was `true` for every caller.
+  **Behaviour change:** a check that relies on it always passed, and now refuses a caller with no
+  organization.
+
+### Updated
+
+- Updated `Cirreum.Kernel` to 2.4.2, in which user profiles no longer share their organization's lists.
+
 ## [6.4.0] - 2026-12-19
 
 ### Added
